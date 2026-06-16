@@ -4,6 +4,7 @@ import os
 import re
 from typing import Protocol
 
+from customer_service_ai.config import AppConfig, load_app_config
 from customer_service_ai.rag.prompts import (
     CLASSIFIER_INSTRUCTION,
     REPLY_INSTRUCTION,
@@ -32,13 +33,14 @@ class SupportLLM(Protocol):
 
 def select_llm_client() -> SupportLLM:
     mode = os.environ.get("SERVICE_MODEL_MODE", "mock").lower()
+    config = load_app_config()
     if mode == "mock":
         return MockSupportLLM()
 
-    has_key = bool(os.environ.get("OPENAI_API_KEY"))
+    has_key = bool(config.openai_api_key)
     if mode == "openai" or (mode == "auto" and has_key):
         try:
-            return OpenAISupportLLM()
+            return OpenAISupportLLM(config)
         except ImportError:
             if mode == "openai":
                 raise
@@ -171,7 +173,7 @@ class OpenAISupportLLM:
     provider_name = "openai"
     generation_mode = "responses_parse_structured"
 
-    def __init__(self, model: str | None = None) -> None:
+    def __init__(self, config: AppConfig | None = None) -> None:
         try:
             from openai import OpenAI
         except ImportError as error:
@@ -180,8 +182,12 @@ class OpenAISupportLLM:
                 "Install project dependencies before setting SERVICE_MODEL_MODE=openai."
             ) from error
 
-        self.client = OpenAI()
-        self.model = model or os.environ.get("OPENAI_MODEL", "gpt-4.1-mini")
+        self.config = config or load_app_config()
+        if not self.config.openai_api_key:
+            raise ValueError("OPENAI_API_KEY must be set in the app root .env file for OpenAI mode.")
+
+        self.client = OpenAI(api_key=self.config.openai_api_key)
+        self.model = self.config.openai_model
 
     def classify_ticket(self, ticket: Ticket) -> dict[str, object]:
         response = self.client.responses.parse(

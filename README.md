@@ -40,14 +40,17 @@ SERVICE_MODEL_MODE=mock uv run python main.py
 Force OpenAI mode:
 
 ```bash
-SERVICE_MODEL_MODE=openai OPENAI_API_KEY=... uv run python main.py
+SERVICE_MODEL_MODE=openai uv run python main.py
 ```
 
-Optional model override:
+Optional model override in `.env`:
 
 ```bash
-OPENAI_MODEL=gpt-4.1-mini uv run python main.py
+OPENAI_API_KEY=sk-...
+OPENAI_MODEL=gpt-4.1-mini
 ```
+
+OpenAI credentials are read from `.env` in the repository root, not from the system environment. The `SERVICE_MODEL_MODE` shell variable still controls whether the app runs in `mock`, `auto`, or `openai` mode. `.env` is ignored by git.
 
 ## Pipeline
 

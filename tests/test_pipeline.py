@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from pydantic import ValidationError
 
+from customer_service_ai.config import AppConfig, load_app_config
 from customer_service_ai.llm import support_llm
 from customer_service_ai.llm.support_llm import MockSupportLLM, select_llm_client
 from customer_service_ai.pipeline import CustomerSupportPipeline
@@ -42,6 +43,40 @@ class LLMFirstPipelineTests(unittest.TestCase):
             else:
                 os.environ["OPENAI_API_KEY"] = previous_key
             if previous_mode is not None:
+                os.environ["SERVICE_MODEL_MODE"] = previous_mode
+
+        self.assertIsInstance(client, MockSupportLLM)
+
+    def test_app_config_reads_openai_key_from_root_dotenv(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            app_root = Path(temp_dir)
+            (app_root / ".env").write_text(
+                "OPENAI_API_KEY=sk-from-dotenv\nOPENAI_MODEL=gpt-test\n",
+                encoding="utf-8",
+            )
+
+            config = load_app_config(app_root)
+
+        self.assertEqual(config.openai_api_key, "sk-from-dotenv")
+        self.assertEqual(config.openai_model, "gpt-test")
+
+    def test_select_llm_ignores_system_openai_key_without_dotenv_key(self) -> None:
+        previous_key = os.environ.get("OPENAI_API_KEY")
+        previous_mode = os.environ.get("SERVICE_MODEL_MODE")
+        os.environ["OPENAI_API_KEY"] = "sk-system-only"
+        os.environ["SERVICE_MODEL_MODE"] = "auto"
+        try:
+            with patch.object(support_llm, "load_app_config", return_value=AppConfig()):
+                with patch.object(support_llm, "OpenAISupportLLM", return_value=object()):
+                    client = select_llm_client()
+        finally:
+            if previous_key is None:
+                os.environ.pop("OPENAI_API_KEY", None)
+            else:
+                os.environ["OPENAI_API_KEY"] = previous_key
+            if previous_mode is None:
+                os.environ.pop("SERVICE_MODEL_MODE", None)
+            else:
                 os.environ["SERVICE_MODEL_MODE"] = previous_mode
 
         self.assertIsInstance(client, MockSupportLLM)
