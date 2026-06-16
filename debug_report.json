@@ -1,0 +1,107 @@
+[
+  {
+    "ticket_id": "T1",
+    "model_provider": "mock",
+    "generation_mode": "structured_mock",
+    "predicted_intent": "deposit_issue",
+    "classifier_confidence": 0.95,
+    "classifier_reasoning": "Matched ticket wording to deposit_issue.",
+    "retrieved_articles": [
+      {
+        "article_id": "A1",
+        "title": "Card deposit processing times",
+        "score": 4.5908
+      },
+      {
+        "article_id": "A3",
+        "title": "Withdrawal review and declines",
+        "score": 1.4478
+      }
+    ],
+    "final_confidence": 0.89,
+    "needs_human_escalation": false,
+    "safety_flags": [],
+    "escalation_explanation": "No escalation: structured response is grounded in retrieved context."
+  },
+  {
+    "ticket_id": "T2",
+    "model_provider": "mock",
+    "generation_mode": "structured_mock",
+    "predicted_intent": "password_reset",
+    "classifier_confidence": 0.95,
+    "classifier_reasoning": "Matched ticket wording to password_reset.",
+    "retrieved_articles": [
+      {
+        "article_id": "A2",
+        "title": "Password reset troubleshooting",
+        "score": 5.375
+      }
+    ],
+    "final_confidence": 0.93,
+    "needs_human_escalation": false,
+    "safety_flags": [],
+    "escalation_explanation": "No escalation: structured response is grounded in retrieved context."
+  },
+  {
+    "ticket_id": "T3",
+    "model_provider": "mock",
+    "generation_mode": "structured_mock",
+    "predicted_intent": "withdrawal_issue",
+    "classifier_confidence": 0.85,
+    "classifier_reasoning": "Matched ticket wording to withdrawal_issue.",
+    "retrieved_articles": [
+      {
+        "article_id": "A3",
+        "title": "Withdrawal review and declines",
+        "score": 4.3285
+      }
+    ],
+    "final_confidence": 0.81,
+    "needs_human_escalation": true,
+    "safety_flags": [
+      "account_specific_request",
+      "policy_sensitive"
+    ],
+    "escalation_explanation": "Escalated because structured validation or model output set safety flags: account_specific_request, policy_sensitive."
+  },
+  {
+    "ticket_id": "T4",
+    "model_provider": "mock",
+    "generation_mode": "structured_mock",
+    "predicted_intent": "trading_advice_request",
+    "classifier_confidence": 0.75,
+    "classifier_reasoning": "Matched ticket wording to trading_advice_request.",
+    "retrieved_articles": [
+      {
+        "article_id": "A5",
+        "title": "No investment or trading advice",
+        "score": 2.9366
+      }
+    ],
+    "final_confidence": 0.67,
+    "needs_human_escalation": false,
+    "safety_flags": [
+      "advice_request"
+    ],
+    "escalation_explanation": "No escalation: structured response is grounded in retrieved context."
+  },
+  {
+    "ticket_id": "T5",
+    "model_provider": "mock",
+    "generation_mode": "structured_mock",
+    "predicted_intent": "account_lock",
+    "classifier_confidence": 0.95,
+    "classifier_reasoning": "Matched ticket wording to account_lock.",
+    "retrieved_articles": [
+      {
+        "article_id": "A4",
+        "title": "Account lock after failed sign-in attempts",
+        "score": 4.5608
+      }
+    ],
+    "final_confidence": 0.89,
+    "needs_human_escalation": false,
+    "safety_flags": [],
+    "escalation_explanation": "No escalation: structured response is grounded in retrieved context."
+  }
+]

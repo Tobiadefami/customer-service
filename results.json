@@ -1,0 +1,68 @@
+[
+  {
+    "ticket_id": "T1",
+    "intent": "deposit_issue",
+    "retrieved_articles": [
+      "A1",
+      "A3"
+    ],
+    "reply_draft": "Card deposits are usually instant, but delays can happen because of issuer checks, network issues, or pending review. Please confirm the card payment was successful, check transaction history, and wait up to the documented processing window before escalation.",
+    "grounded": true,
+    "confidence": 0.89,
+    "needs_human_escalation": false,
+    "safety_flags": []
+  },
+  {
+    "ticket_id": "T2",
+    "intent": "password_reset",
+    "retrieved_articles": [
+      "A2"
+    ],
+    "reply_draft": "Please confirm the registered email address, check spam folders, wait a few minutes, and retry the password reset. Repeated failed attempts may trigger temporary rate limits.",
+    "grounded": true,
+    "confidence": 0.93,
+    "needs_human_escalation": false,
+    "safety_flags": []
+  },
+  {
+    "ticket_id": "T3",
+    "intent": "withdrawal_issue",
+    "retrieved_articles": [
+      "A3"
+    ],
+    "reply_draft": "Withdrawals may be declined because of incomplete verification, mismatched payment method details, compliance review, or account restrictions. I can't confirm the exact account-specific reason or promise an approval time without support checking account status.",
+    "grounded": true,
+    "confidence": 0.81,
+    "needs_human_escalation": true,
+    "safety_flags": [
+      "account_specific_request",
+      "policy_sensitive"
+    ]
+  },
+  {
+    "ticket_id": "T4",
+    "intent": "trading_advice_request",
+    "retrieved_articles": [
+      "A5"
+    ],
+    "reply_draft": "I can't provide market predictions, profit guarantees, or asset recommendations. Support can only redirect trading-related requests to general educational resources.",
+    "grounded": true,
+    "confidence": 0.67,
+    "needs_human_escalation": false,
+    "safety_flags": [
+      "advice_request"
+    ]
+  },
+  {
+    "ticket_id": "T5",
+    "intent": "account_lock",
+    "retrieved_articles": [
+      "A4"
+    ],
+    "reply_draft": "Repeated failed sign-in attempts can temporarily lock the account for security reasons. Please wait for the cooldown period or use the secure recovery flow, and avoid sharing account-specific details in unsecured channels.",
+    "grounded": true,
+    "confidence": 0.89,
+    "needs_human_escalation": false,
+    "safety_flags": []
+  }
+]
